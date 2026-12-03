@@ -49,19 +49,19 @@ describe("public type exports", () => {
     const raw = {} as KakaoPostcodeRawResult;
 
     // @ts-expect-error legacy alias removed in the unpublished API surface
-    raw.englishAddress;
+    void raw.englishAddress;
     // @ts-expect-error legacy alias removed in the unpublished API surface
-    raw.englishRoadAddress;
+    void raw.englishRoadAddress;
     // @ts-expect-error legacy alias removed in the unpublished API surface
-    raw.autoEnglishRoadAddress;
+    void raw.autoEnglishRoadAddress;
     // @ts-expect-error legacy alias removed in the unpublished API surface
-    raw.autoEnglishJibunAddress;
+    void raw.autoEnglishJibunAddress;
   });
 
   it("does not expose apartmentYn on raw results", () => {
     const raw = {} as KakaoPostcodeRawResult;
 
     // @ts-expect-error apartment is the only supported apartment flag
-    raw.apartmentYn;
+    void raw.apartmentYn;
   });
 });

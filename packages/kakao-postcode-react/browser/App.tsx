@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-
 import { loadKakaoPostcodeScript, useKakaoPostcodeEmbed } from "@pkg/index";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const KAKAO_POSTCODE_SCRIPT_URL =
   "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
@@ -29,14 +28,20 @@ const defaultMockState = (): KakaoMockState => ({
   lastAutoClose: null,
 });
 
-const readMockState = (): KakaoMockState => window.__kakaoMockState ?? defaultMockState();
+const readMockState = (): KakaoMockState =>
+  window.__kakaoMockState ?? defaultMockState();
 
 const countKakaoScripts = (): number =>
-  document.querySelectorAll(`script[src="${KAKAO_POSTCODE_SCRIPT_URL}"]`).length;
+  document.querySelectorAll(`script[src="${KAKAO_POSTCODE_SCRIPT_URL}"]`)
+    .length;
 
 const useMockMetrics = () => {
-  const [mockState, setMockState] = useState<KakaoMockState>(() => readMockState());
-  const [scriptCount, setScriptCount] = useState<number>(() => countKakaoScripts());
+  const [mockState, setMockState] = useState<KakaoMockState>(() =>
+    readMockState(),
+  );
+  const [scriptCount, setScriptCount] = useState<number>(() =>
+    countKakaoScripts(),
+  );
 
   useEffect(() => {
     const sync = () => {
@@ -58,13 +63,7 @@ const useMockMetrics = () => {
   };
 };
 
-const HookFixture = ({
-  q,
-  autoClose,
-}: {
-  q?: string;
-  autoClose?: boolean;
-}) => {
+const HookFixture = ({ q, autoClose }: { q?: string; autoClose?: boolean }) => {
   const [renderCount, setRenderCount] = useState(0);
   const { containerRef, status, error, reload } = useKakaoPostcodeEmbed({
     height: 480,
@@ -75,7 +74,11 @@ const HookFixture = ({
 
   return (
     <main>
-      <button data-testid="rerender" type="button" onClick={() => setRenderCount((value) => value + 1)}>
+      <button
+        data-testid="rerender"
+        type="button"
+        onClick={() => setRenderCount((value) => value + 1)}
+      >
         rerender
       </button>
       <button data-testid="reload" type="button" onClick={reload}>
@@ -88,9 +91,13 @@ const HookFixture = ({
       <div data-testid="load-count">{mockState.loadCount}</div>
       <div data-testid="constructor-count">{mockState.constructorCount}</div>
       <div data-testid="embed-count">{mockState.embedCount}</div>
-      <div data-testid="last-height">{String(mockState.lastHeight ?? "null")}</div>
+      <div data-testid="last-height">
+        {String(mockState.lastHeight ?? "null")}
+      </div>
       <div data-testid="last-query">{mockState.lastQuery ?? "null"}</div>
-      <div data-testid="last-auto-close">{String(mockState.lastAutoClose ?? "null")}</div>
+      <div data-testid="last-auto-close">
+        {String(mockState.lastAutoClose ?? "null")}
+      </div>
       <div data-testid="embed-container" ref={containerRef} />
     </main>
   );
@@ -129,7 +136,11 @@ const LoaderFixture = ({ preloadScript }: { preloadScript: boolean }) => {
 
   return (
     <main>
-      <button data-testid="load-concurrently" type="button" onClick={() => void loadConcurrently()}>
+      <button
+        data-testid="load-concurrently"
+        type="button"
+        onClick={() => void loadConcurrently()}
+      >
         load
       </button>
       <div data-testid="phase">{phase}</div>

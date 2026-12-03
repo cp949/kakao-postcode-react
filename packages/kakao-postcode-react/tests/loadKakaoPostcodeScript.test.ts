@@ -60,7 +60,8 @@ describe("loadKakaoPostcodeScript", () => {
 
   it("reuses an existing Kakao postcode script tag instead of injecting a duplicate", async () => {
     const existingScript = document.createElement("script");
-    existingScript.src = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+    existingScript.src =
+      "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
     document.head.append(existingScript);
 
     const promise = loadKakaoPostcodeScript();
@@ -72,7 +73,9 @@ describe("loadKakaoPostcodeScript", () => {
     existingScript.dispatchEvent(new Event("load"));
 
     await expect(promise).resolves.toBe(postcode);
-    expect(document.head.querySelectorAll(`script[src="${existingScript.src}"]`)).toHaveLength(1);
+    expect(
+      document.head.querySelectorAll(`script[src="${existingScript.src}"]`),
+    ).toHaveLength(1);
   });
 
   it("rejects instead of hanging when a reused script has no status and no constructor", async () => {
@@ -80,7 +83,8 @@ describe("loadKakaoPostcodeScript", () => {
 
     try {
       const existingScript = document.createElement("script");
-      existingScript.src = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+      existingScript.src =
+        "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
       document.head.append(existingScript);
 
       const promise = loadKakaoPostcodeScript();
@@ -102,7 +106,8 @@ describe("loadKakaoPostcodeScript", () => {
 
     try {
       const existingScript = document.createElement("script");
-      existingScript.src = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+      existingScript.src =
+        "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
       document.head.append(existingScript);
 
       const promise = loadKakaoPostcodeScript();
@@ -113,8 +118,12 @@ describe("loadKakaoPostcodeScript", () => {
         code: "postcode_unavailable",
       });
 
-      expect(existingScript.getAttribute("data-kakao-postcode-status")).toBeNull();
-      expect(document.head.querySelectorAll(`script[src="${existingScript.src}"]`)).toHaveLength(1);
+      expect(
+        existingScript.getAttribute("data-kakao-postcode-status"),
+      ).toBeNull();
+      expect(
+        document.head.querySelectorAll(`script[src="${existingScript.src}"]`),
+      ).toHaveLength(1);
     } finally {
       vi.useRealTimers();
     }
@@ -125,7 +134,8 @@ describe("loadKakaoPostcodeScript", () => {
 
     try {
       const existingScript = document.createElement("script");
-      existingScript.src = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+      existingScript.src =
+        "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
       document.head.append(existingScript);
 
       const firstAttempt = loadKakaoPostcodeScript();
@@ -141,7 +151,9 @@ describe("loadKakaoPostcodeScript", () => {
       existingScript.dispatchEvent(new Event("load"));
 
       await expect(secondAttempt).resolves.toBe(postcode);
-      expect(document.head.querySelectorAll(`script[src="${existingScript.src}"]`)).toHaveLength(1);
+      expect(
+        document.head.querySelectorAll(`script[src="${existingScript.src}"]`),
+      ).toHaveLength(1);
       expect(document.querySelector("script")).toBe(existingScript);
     } finally {
       vi.useRealTimers();
@@ -161,7 +173,8 @@ describe("loadKakaoPostcodeScript", () => {
 
   it("rejects immediately when an existing Kakao script tag is already marked as failed", async () => {
     const existingScript = document.createElement("script");
-    existingScript.src = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+    existingScript.src =
+      "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
     existingScript.setAttribute("data-kakao-postcode-status", "error");
     document.head.append(existingScript);
 
@@ -204,7 +217,8 @@ describe("loadKakaoPostcodeScript", () => {
 
   it("shares one replacement script while recovering from a failed existing tag", async () => {
     const existingScript = document.createElement("script");
-    existingScript.src = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+    existingScript.src =
+      "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
     existingScript.setAttribute("data-kakao-postcode-status", "error");
     document.head.append(existingScript);
 

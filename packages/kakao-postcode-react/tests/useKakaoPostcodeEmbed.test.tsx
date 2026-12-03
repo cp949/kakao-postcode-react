@@ -1,6 +1,13 @@
-import { act, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  act,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { useEffect, useState } from "react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type {
   KakaoPostcodeCloseState,
@@ -79,9 +86,13 @@ describe("useKakaoPostcodeEmbed", () => {
 
   it("embeds into the container and reports open status", async () => {
     const embed = vi.fn();
-    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({ embed }));
+    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({
+      embed,
+    }));
 
-    loadKakaoPostcodeScriptMock.mockResolvedValue(Postcode as KakaoPostcodeConstructor);
+    loadKakaoPostcodeScriptMock.mockResolvedValue(
+      Postcode as KakaoPostcodeConstructor,
+    );
 
     const { result } = renderHook(() => useKakaoPostcodeEmbed());
     const container = document.createElement("div");
@@ -102,9 +113,13 @@ describe("useKakaoPostcodeEmbed", () => {
   it("keeps the embed open across rerenders without resetting to idle", async () => {
     const embed = vi.fn();
     const statusHistory: string[] = [];
-    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({ embed }));
+    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({
+      embed,
+    }));
 
-    loadKakaoPostcodeScriptMock.mockResolvedValue(Postcode as KakaoPostcodeConstructor);
+    loadKakaoPostcodeScriptMock.mockResolvedValue(
+      Postcode as KakaoPostcodeConstructor,
+    );
 
     const TestComponent = () => {
       const [count, setCount] = useState(0);
@@ -132,7 +147,9 @@ describe("useKakaoPostcodeEmbed", () => {
       expect(screen.getByTestId("status")).toHaveTextContent("open");
     });
 
-    const openCountBeforeRerender = statusHistory.filter((status) => status === "open").length;
+    const openCountBeforeRerender = statusHistory.filter(
+      (status) => status === "open",
+    ).length;
 
     fireEvent.click(screen.getByRole("button", { name: "rerender" }));
 
@@ -158,7 +175,9 @@ describe("useKakaoPostcodeEmbed", () => {
       return { embed: vi.fn() };
     });
 
-    loadKakaoPostcodeScriptMock.mockResolvedValue(Postcode as KakaoPostcodeConstructor);
+    loadKakaoPostcodeScriptMock.mockResolvedValue(
+      Postcode as KakaoPostcodeConstructor,
+    );
 
     const { result } = renderHook(() =>
       useKakaoPostcodeEmbed({
@@ -209,7 +228,9 @@ describe("useKakaoPostcodeEmbed", () => {
       };
     });
 
-    loadKakaoPostcodeScriptMock.mockResolvedValue(Postcode as KakaoPostcodeConstructor);
+    loadKakaoPostcodeScriptMock.mockResolvedValue(
+      Postcode as KakaoPostcodeConstructor,
+    );
 
     const { result } = renderHook(() =>
       useKakaoPostcodeEmbed({
@@ -254,9 +275,13 @@ describe("useKakaoPostcodeEmbed", () => {
     const embed = vi.fn().mockImplementation((element: HTMLElement) => {
       element.innerHTML = "<iframe title='postcode'></iframe>";
     });
-    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({ embed }));
+    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({
+      embed,
+    }));
 
-    loadKakaoPostcodeScriptMock.mockResolvedValue(Postcode as KakaoPostcodeConstructor);
+    loadKakaoPostcodeScriptMock.mockResolvedValue(
+      Postcode as KakaoPostcodeConstructor,
+    );
 
     const { result } = renderHook(() => useKakaoPostcodeEmbed());
     const container = document.createElement("div");
@@ -305,7 +330,9 @@ describe("useKakaoPostcodeEmbed", () => {
     });
 
     act(() => {
-      rejectPostcode?.(Object.assign(new Error("boom"), { code: "script_load_error" }));
+      rejectPostcode?.(
+        Object.assign(new Error("boom"), { code: "script_load_error" }),
+      );
     });
 
     await waitFor(() => {
@@ -326,9 +353,13 @@ describe("useKakaoPostcodeEmbed", () => {
 
   it("passes embed autoClose options to postcode.embed()", async () => {
     const embed = vi.fn();
-    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({ embed }));
+    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({
+      embed,
+    }));
 
-    loadKakaoPostcodeScriptMock.mockResolvedValue(Postcode as KakaoPostcodeConstructor);
+    loadKakaoPostcodeScriptMock.mockResolvedValue(
+      Postcode as KakaoPostcodeConstructor,
+    );
 
     const { result } = renderHook(() =>
       useKakaoPostcodeEmbed({
@@ -356,7 +387,9 @@ describe("useKakaoPostcodeEmbed", () => {
     const embed = vi.fn();
     const { Postcode } = createPostcodeConstructor(() => ({ embed }));
 
-    loadKakaoPostcodeScriptMock.mockResolvedValue(Postcode as KakaoPostcodeConstructor);
+    loadKakaoPostcodeScriptMock.mockResolvedValue(
+      Postcode as KakaoPostcodeConstructor,
+    );
 
     const { result } = renderHook(() =>
       useKakaoPostcodeEmbed({
@@ -379,9 +412,13 @@ describe("useKakaoPostcodeEmbed", () => {
 
   it("re-embeds when runtime options change after mount", async () => {
     const embed = vi.fn();
-    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({ embed }));
+    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({
+      embed,
+    }));
 
-    loadKakaoPostcodeScriptMock.mockResolvedValue(Postcode as KakaoPostcodeConstructor);
+    loadKakaoPostcodeScriptMock.mockResolvedValue(
+      Postcode as KakaoPostcodeConstructor,
+    );
 
     const { result, rerender } = renderHook(
       ({ height, theme }) =>
@@ -444,9 +481,13 @@ describe("useKakaoPostcodeEmbed", () => {
   });
 
   it("does not reopen after close() while the script is still loading", async () => {
-    let resolvePostcode: ((value: KakaoPostcodeConstructor) => void) | undefined;
+    let resolvePostcode:
+      | ((value: KakaoPostcodeConstructor) => void)
+      | undefined;
     const embed = vi.fn();
-    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({ embed }));
+    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({
+      embed,
+    }));
 
     loadKakaoPostcodeScriptMock.mockImplementation(
       () =>
@@ -487,9 +528,13 @@ describe("useKakaoPostcodeEmbed", () => {
     const embed = vi.fn().mockImplementation((element: HTMLElement) => {
       element.innerHTML = "<iframe title='postcode'></iframe>";
     });
-    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({ embed }));
+    const { Postcode, constructorMock } = createPostcodeConstructor(() => ({
+      embed,
+    }));
 
-    loadKakaoPostcodeScriptMock.mockResolvedValue(Postcode as KakaoPostcodeConstructor);
+    loadKakaoPostcodeScriptMock.mockResolvedValue(
+      Postcode as KakaoPostcodeConstructor,
+    );
 
     const { result, rerender } = renderHook(
       ({ onComplete, onClose, onResize }) =>

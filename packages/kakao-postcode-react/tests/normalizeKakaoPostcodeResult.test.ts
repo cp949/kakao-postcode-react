@@ -32,7 +32,9 @@ describe("normalizeKakaoPostcodeResult", () => {
     );
 
     expect(result.extraAddress).toBe("(역삼동, CP949 빌딩)");
-    expect(result.fullRoadAddress).toBe("서울 강남구 테헤란로 123 (역삼동, CP949 빌딩)");
+    expect(result.fullRoadAddress).toBe(
+      "서울 강남구 테헤란로 123 (역삼동, CP949 빌딩)",
+    );
     expect(result.isRoadAddress).toBe(true);
     expect(result.isJibunAddress).toBe(false);
   });

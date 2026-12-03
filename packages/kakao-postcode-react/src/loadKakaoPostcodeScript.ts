@@ -23,7 +23,10 @@ const getPostcodeConstructor = (): KakaoPostcodeConstructor | undefined =>
 const getExistingScript = (): HTMLScriptElement | null =>
   document.querySelector(`script[src="${KAKAO_POSTCODE_SCRIPT_URL}"]`);
 
-const getOrCreateScript = (): { script: HTMLScriptElement; reused: boolean } => {
+const getOrCreateScript = (): {
+  script: HTMLScriptElement;
+  reused: boolean;
+} => {
   const existingScript = getExistingScript();
 
   // 실패 상태로 끝난 이전 script는 재시도를 위해 제거한다.
@@ -145,33 +148,34 @@ const createScriptLoadPromise = (
  * `data-kakao-postcode-status="error"`, the next load attempt removes it before creating a fresh
  * replacement script element.
  */
-export const loadKakaoPostcodeScript = async (): Promise<KakaoPostcodeConstructor> => {
-  // 브라우저 외 환경에서는 DOM 기반 스크립트 로딩이 불가능하다.
-  if (typeof window === "undefined" || typeof document === "undefined") {
-    throw createKakaoPostcodeError(
-      "browser_only",
-      "Kakao Postcode script can only be loaded in a browser environment.",
-    );
-  }
+export const loadKakaoPostcodeScript =
+  async (): Promise<KakaoPostcodeConstructor> => {
+    // 브라우저 외 환경에서는 DOM 기반 스크립트 로딩이 불가능하다.
+    if (typeof window === "undefined" || typeof document === "undefined") {
+      throw createKakaoPostcodeError(
+        "browser_only",
+        "Kakao Postcode script can only be loaded in a browser environment.",
+      );
+    }
 
-  const existingConstructor = getPostcodeConstructor();
+    const existingConstructor = getPostcodeConstructor();
 
-  // 이미 전역 생성자가 준비되어 있다면 즉시 반환한다.
-  if (existingConstructor) {
-    return existingConstructor;
-  }
+    // 이미 전역 생성자가 준비되어 있다면 즉시 반환한다.
+    if (existingConstructor) {
+      return existingConstructor;
+    }
 
-  // 현재 진행 중인 로드가 있다면 같은 Promise를 재사용한다.
-  if (scriptLoadingPromise) {
+    // 현재 진행 중인 로드가 있다면 같은 Promise를 재사용한다.
+    if (scriptLoadingPromise) {
+      return scriptLoadingPromise;
+    }
+
+    const { script, reused } = getOrCreateScript();
+
+    scriptLoadingPromise = createScriptLoadPromise(script, reused);
+
     return scriptLoadingPromise;
-  }
-
-  const { script, reused } = getOrCreateScript();
-
-  scriptLoadingPromise = createScriptLoadPromise(script, reused);
-
-  return scriptLoadingPromise;
-};
+  };
 
 export const __resetKakaoPostcodeScriptLoaderForTests = (): void => {
   // 테스트 간 전역 로딩 상태를 초기화하기 위한 내부 전용 헬퍼다.

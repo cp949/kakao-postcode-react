@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { KakaoPostcodeError } from "../src/types";
 import { KakaoPostcodeEmbed } from "../src/KakaoPostcodeEmbed";
+import type { KakaoPostcodeError } from "../src/types";
 
 const { useKakaoPostcodeEmbedMock } = vi.hoisted(() => ({
   useKakaoPostcodeEmbedMock: vi.fn(),
@@ -54,7 +54,9 @@ describe("KakaoPostcodeEmbed", () => {
       reload: vi.fn(),
     });
 
-    render(<KakaoPostcodeEmbed loadingFallback={<div>Custom loading...</div>} />);
+    render(
+      <KakaoPostcodeEmbed loadingFallback={<div>Custom loading...</div>} />,
+    );
 
     expect(screen.getByText("Custom loading...")).toBeInTheDocument();
   });
@@ -63,18 +65,26 @@ describe("KakaoPostcodeEmbed", () => {
     useKakaoPostcodeEmbedMock.mockReturnValue({
       containerRef: vi.fn(),
       status: "error",
-      error: { code: "script_load_error", message: "boom" } as KakaoPostcodeError,
+      error: {
+        code: "script_load_error",
+        message: "boom",
+      } as KakaoPostcodeError,
       close: vi.fn(),
       reload: vi.fn(),
     });
 
     render(<KakaoPostcodeEmbed />);
 
-    expect(screen.getByRole("alert")).toHaveTextContent("Unable to load postcode search.");
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Unable to load postcode search.",
+    );
   });
 
   it("calls a function error fallback with the hook error", () => {
-    const error = { code: "script_load_error", message: "boom" } as KakaoPostcodeError;
+    const error = {
+      code: "script_load_error",
+      message: "boom",
+    } as KakaoPostcodeError;
     const errorFallback = vi.fn(() => <div>Custom error UI</div>);
 
     useKakaoPostcodeEmbedMock.mockReturnValue({
@@ -145,17 +155,11 @@ describe("KakaoPostcodeEmbed", () => {
     });
 
     const { rerender } = render(
-      <KakaoPostcodeEmbed
-        height={420}
-        theme={{ bgColor: "#ffffff" }}
-      />,
+      <KakaoPostcodeEmbed height={420} theme={{ bgColor: "#ffffff" }} />,
     );
 
     rerender(
-      <KakaoPostcodeEmbed
-        height={520}
-        theme={{ bgColor: "#f5f5f5" }}
-      />,
+      <KakaoPostcodeEmbed height={520} theme={{ bgColor: "#f5f5f5" }} />,
     );
 
     expect(useKakaoPostcodeEmbedMock).toHaveBeenNthCalledWith(

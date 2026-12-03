@@ -12,9 +12,10 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "strict": true,
-    "baseUrl": ".",
     "paths": {
-      "@cp949/kakao-postcode-react": ["../../packages/kakao-postcode-react/src/index.ts"]
+      "@cp949/kakao-postcode-react": [
+        "../../packages/kakao-postcode-react/src/index.ts"
+      ]
     }
   },
   "include": ["src"],

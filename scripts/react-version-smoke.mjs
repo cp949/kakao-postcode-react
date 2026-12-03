@@ -1,8 +1,14 @@
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { execFileSync } from "node:child_process";
 
 const PACKAGE_NAME = "@cp949/kakao-postcode-react";
 const SMOKE_TIMEOUT_MS = 2000;
@@ -20,7 +26,9 @@ const parseArgs = () => {
   const reactVersionIndex = args.indexOf("--react-version");
 
   if (reactVersionIndex === -1 || !args[reactVersionIndex + 1]) {
-    throw new Error('Usage: node scripts/react-version-smoke.mjs --react-version <version>');
+    throw new Error(
+      "Usage: node scripts/react-version-smoke.mjs --react-version <version>",
+    );
   }
 
   return {
@@ -403,9 +411,13 @@ void main();
 
 const main = () => {
   const { reactVersion } = parseArgs();
-  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-  const packageDir = path.resolve(rootDir, "packages/kakao-postcode-react");
-  const tempRoot = mkdtempSync(path.join(os.tmpdir(), "kakao-postcode-react-smoke-"));
+  const rootDir = path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "..",
+  );
+  const tempRoot = mkdtempSync(
+    path.join(os.tmpdir(), "kakao-postcode-react-smoke-"),
+  );
   const packDir = path.join(tempRoot, "pack");
   const consumerDir = path.join(tempRoot, "consumer");
 
@@ -419,7 +431,9 @@ const main = () => {
       rootDir,
     );
 
-    const tarballName = readdirSync(packDir).find((entry) => entry.endsWith(".tgz"));
+    const tarballName = readdirSync(packDir).find((entry) =>
+      entry.endsWith(".tgz"),
+    );
 
     if (!tarballName) {
       throw new Error("Packed tarball was not created.");
@@ -437,8 +451,14 @@ const main = () => {
         2,
       ),
     );
-    writeFileSync(path.join(consumerDir, "render-smoke.mjs"), createEsmRenderSmokeSource());
-    writeFileSync(path.join(consumerDir, "render-smoke.cjs"), createCjsRenderSmokeSource());
+    writeFileSync(
+      path.join(consumerDir, "render-smoke.mjs"),
+      createEsmRenderSmokeSource(),
+    );
+    writeFileSync(
+      path.join(consumerDir, "render-smoke.cjs"),
+      createCjsRenderSmokeSource(),
+    );
 
     run(
       "pnpm",

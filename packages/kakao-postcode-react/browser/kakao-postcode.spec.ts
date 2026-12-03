@@ -56,7 +56,9 @@ test("mount reaches open and survives rerender", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByTestId("status")).toHaveText("open");
-  await expect(page.getByTestId("embed-container")).toContainText("Mock embed #1");
+  await expect(page.getByTestId("embed-container")).toContainText(
+    "Mock embed #1",
+  );
   await expect(page.getByTestId("script-count")).toHaveText("1");
   await expect(page.getByTestId("constructor-count")).toHaveText("1");
   await expect(page.getByTestId("embed-count")).toHaveText("1");
@@ -78,10 +80,14 @@ test("reload re-embeds without remounting the container", async ({ page }) => {
   await expect(page.getByTestId("status")).toHaveText("open");
   await expect(page.getByTestId("constructor-count")).toHaveText("2");
   await expect(page.getByTestId("embed-count")).toHaveText("2");
-  await expect(page.getByTestId("embed-container")).toContainText("Mock embed #2");
+  await expect(page.getByTestId("embed-container")).toContainText(
+    "Mock embed #2",
+  );
 });
 
-test("passes q and autoClose through embed options in the browser bundle", async ({ page }) => {
+test("passes q and autoClose through embed options in the browser bundle", async ({
+  page,
+}) => {
   await page.goto("/?mode=hook-options");
 
   await expect(page.getByTestId("status")).toHaveText("open");
@@ -89,7 +95,9 @@ test("passes q and autoClose through embed options in the browser bundle", async
   await expect(page.getByTestId("last-auto-close")).toHaveText("false");
 });
 
-test("concurrent loader calls inject only one Kakao script", async ({ page }) => {
+test("concurrent loader calls inject only one Kakao script", async ({
+  page,
+}) => {
   await page.goto("/?mode=loader");
 
   await page.getByTestId("load-concurrently").click();
@@ -99,7 +107,9 @@ test("concurrent loader calls inject only one Kakao script", async ({ page }) =>
   await expect(page.getByTestId("load-count")).toHaveText("1");
 });
 
-test("reuses an existing Kakao script tag instead of appending a duplicate", async ({ page }) => {
+test("reuses an existing Kakao script tag instead of appending a duplicate", async ({
+  page,
+}) => {
   await page.goto("/?mode=loader-preloaded");
 
   await expect(page.getByTestId("script-count")).toHaveText("1");

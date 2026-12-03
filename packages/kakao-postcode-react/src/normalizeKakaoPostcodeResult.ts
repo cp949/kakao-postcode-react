@@ -1,4 +1,7 @@
-import type { KakaoPostcodeNormalizedResult, KakaoPostcodeRawResult } from "./types";
+import type {
+  KakaoPostcodeNormalizedResult,
+  KakaoPostcodeRawResult,
+} from "./types";
 
 // 법정동명이 "동", "로", "가"로 끝나는 경우에만
 // 참고 주소 표기에 포함할 가치가 있다고 판단한다.
@@ -32,7 +35,9 @@ export const normalizeKakaoPostcodeResult = (
     extraAddressParts.length > 0 ? `(${extraAddressParts.join(", ")})` : "";
 
   // 도로명 전체 주소는 기본 주소와 참고 주소를 결합해 만든다.
-  const fullRoadAddress = [raw.roadAddress, extraAddress].filter(Boolean).join(" ");
+  const fullRoadAddress = [raw.roadAddress, extraAddress]
+    .filter(Boolean)
+    .join(" ");
 
   // 지번 주소는 현재 원본 값을 그대로 전체 주소로 사용한다.
   const fullJibunAddress = raw.jibunAddress;

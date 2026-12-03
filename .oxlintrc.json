@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "react/rules-of-hooks": "error"
+  },
+  "overrides": [
+    {
+      "files": ["packages/kakao-postcode-react/src/useKakaoPostcodeEmbed.ts"],
+      "rules": {
+        "react/immutability": "off",
+        "react/set-state-in-effect": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/kakao-postcode-react/tests/useKakaoPostcodeEmbed.test.tsx"
+      ],
+      "rules": {
+        "react/no-this-in-sfc": "off"
+      }
+    }
+  ]
+}

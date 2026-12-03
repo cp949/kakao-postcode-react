@@ -1,4 +1,5 @@
 import { Box, Chip, Container, Stack, Typography } from "@mui/material";
+
 import { DialogExampleCard } from "./components/DialogExampleCard";
 import { ExampleCodeCard } from "./components/ExampleCodeCard";
 
@@ -52,25 +53,42 @@ export default function App() {
                 display: "grid",
                 gap: { xs: 3, md: 4 },
                 alignItems: "end",
-                gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.5fr) minmax(280px, 0.9fr)" },
+                gridTemplateColumns: {
+                  xs: "1fr",
+                  md: "minmax(0, 1.5fr) minmax(280px, 0.9fr)",
+                },
               }}
             >
               <Stack spacing={2}>
-                <Stack direction="row" spacing={1.25} flexWrap="wrap" useFlexGap>
+                <Stack
+                  direction="row"
+                  spacing={1.25}
+                  flexWrap="wrap"
+                  useFlexGap
+                >
                   <Chip label="kakao-postcode-react" color="primary" />
                   <Chip label="MUI Dialog demo" variant="outlined" />
                 </Stack>
                 <Stack spacing={1.5}>
-                  <Typography variant="overline" color="primary.main" sx={{ letterSpacing: "0.18em" }}>
+                  <Typography
+                    variant="overline"
+                    color="primary.main"
+                    sx={{ letterSpacing: "0.18em" }}
+                  >
                     demo showcase
                   </Typography>
                   <Typography variant="h2" sx={{ maxWidth: 760 }}>
                     주소 검색을 가장 빠르게 붙여보는 방법
                   </Typography>
-                  <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 760 }}>
-                    Dialog 안에서 검색을 열고, 선택이 끝나는 순간 결과를 호출자 상태로 되돌리는
-                    흐름만 남겼습니다. 실행 예제와 핵심 코드를 같은 화면에서 확인하면서 바로 로컬
-                    검증용 쇼케이스로 사용할 수 있습니다.
+                  <Typography
+                    variant="body1"
+                    color="text.secondary"
+                    sx={{ maxWidth: 760 }}
+                  >
+                    Dialog 안에서 검색을 열고, 선택이 끝나는 순간 결과를 호출자
+                    상태로 되돌리는 흐름만 남겼습니다. 실행 예제와 핵심 코드를
+                    같은 화면에서 확인하면서 바로 로컬 검증용 쇼케이스로 사용할
+                    수 있습니다.
                   </Typography>
                 </Stack>
               </Stack>
@@ -85,7 +103,10 @@ export default function App() {
                   boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)",
                 }}
               >
-                <Typography variant="subtitle2" sx={{ color: "rgba(222, 236, 255, 0.86)" }}>
+                <Typography
+                  variant="subtitle2"
+                  sx={{ color: "rgba(222, 236, 255, 0.86)" }}
+                >
                   Demo summary
                 </Typography>
                 {stats.map((item) => (
@@ -99,7 +120,10 @@ export default function App() {
                       borderTop: "1px solid rgba(255,255,255,0.08)",
                     }}
                   >
-                    <Typography variant="caption" sx={{ color: "rgba(205, 223, 248, 0.72)" }}>
+                    <Typography
+                      variant="caption"
+                      sx={{ color: "rgba(205, 223, 248, 0.72)" }}
+                    >
                       {item.label}
                     </Typography>
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>
@@ -116,7 +140,10 @@ export default function App() {
               display: "grid",
               gap: 3,
               alignItems: "start",
-              gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1.08fr) minmax(360px, 0.92fr)" },
+              gridTemplateColumns: {
+                xs: "1fr",
+                lg: "minmax(0, 1.08fr) minmax(360px, 0.92fr)",
+              },
             }}
           >
             <DialogExampleCard />

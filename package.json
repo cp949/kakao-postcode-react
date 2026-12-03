@@ -17,19 +17,21 @@
     "demo:dev": "pnpm --filter demo dev",
     "demo:build": "pnpm --filter demo build",
     "release": "pnpm --filter @cp949/kakao-postcode-react run release",
-    "lint": "turbo run lint",
-    "lint:fix": "turbo run lint -- --write --unsafe",
-    "format": "biome format --write .",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
     "check-types": "turbo run check-types",
     "test:browser": "pnpm --filter @cp949/kakao-postcode-react run test:browser",
     "smoke:react18": "node scripts/react-version-smoke.mjs --react-version 18",
     "smoke:react19": "node scripts/react-version-smoke.mjs --react-version 19"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.8",
-    "@playwright/test": "^1.65.0",
-    "turbo": "^2.11.11",
-    "typescript": "5.9.3"
+    "@playwright/test": "^1.65.2",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "turbo": "^2.11.13",
+    "typescript": "6.0.3"
   },
   "packageManager": "pnpm@10.28.2",
   "engines": {

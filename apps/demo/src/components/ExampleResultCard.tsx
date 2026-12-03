@@ -19,10 +19,17 @@ function ResultRow({ label, value }: ResultRowProps) {
       justifyContent="space-between"
       alignItems={{ xs: "flex-start", sm: "center" }}
     >
-      <Typography variant="caption" color="text.secondary" sx={{ textTransform: "uppercase" }}>
+      <Typography
+        variant="caption"
+        color="text.secondary"
+        sx={{ textTransform: "uppercase" }}
+      >
         {label}
       </Typography>
-      <Typography variant="body2" sx={{ fontWeight: 700, textAlign: { sm: "right" } }}>
+      <Typography
+        variant="body2"
+        sx={{ fontWeight: 700, textAlign: { sm: "right" } }}
+      >
         {value || "-"}
       </Typography>
     </Stack>
@@ -42,7 +49,11 @@ export function ExampleResultCard({ result, title }: ExampleResultCardProps) {
       <CardContent sx={{ p: { xs: 2.25, md: 2.5 } }}>
         <Stack spacing={2}>
           <Stack spacing={0.5}>
-            <Typography variant="overline" color="primary.main" sx={{ letterSpacing: "0.14em" }}>
+            <Typography
+              variant="overline"
+              color="primary.main"
+              sx={{ letterSpacing: "0.14em" }}
+            >
               Result state
             </Typography>
             <Typography variant="h6">{title}</Typography>
@@ -52,7 +63,10 @@ export function ExampleResultCard({ result, title }: ExampleResultCardProps) {
             <Stack spacing={1.25}>
               <ResultRow label="우편번호" value={result.raw.zonecode} />
               <ResultRow label="기본 주소" value={result.raw.address} />
-              <ResultRow label="정규화 주소" value={result.normalized.fullRoadAddress} />
+              <ResultRow
+                label="정규화 주소"
+                value={result.normalized.fullRoadAddress}
+              />
             </Stack>
           ) : (
             <Stack spacing={0.75}>
